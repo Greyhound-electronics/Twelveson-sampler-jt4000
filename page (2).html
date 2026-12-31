@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller JT-4000</title>
+<meta name="claude:search" content="Taller en español para dos firmwares del sintetizador JT-4000 Micro: TWELVESON, un sampler lo-fi de 12 bits tipo SP-1200, y JUNIPER-6, un sinte de seis voces tipo Juno. Se cargan audios en 16 pads, se recortan, se prueban en el firmware real corriendo en la página y se baja el archivo .bin listo para flashear. Fondo amarillo, máquina negra con pantalla OLED y teclado tocable.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcd0a,#15130b);--ink:light-dark(#16130a,#f7ecc4);--soft:light-dark(#5c4a00,#b9a76a);--card:light-dark(#fff4c4,#221e11);--line:light-dark(#16130a,#5a4d1d);--case:#1a1915;--case2:#2b2923;--lab:#cfc9b8;--hot:light-dark(#d5230f,#ff5a3f);--sun:#ffcd0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:850;font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.01em}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:18px}p{margin:0;max-width:64ch}
+.band{padding:clamp(18px,3vw,40px) max(16px,4vw);max-width:1360px;margin-inline:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+.b{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:700}
+.b.big{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:19px;min-height:56px;padding:0 26px}
+.b:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-bottom:0}
+header h1{font-size:clamp(30px,5.4vw,50px)}
+.sw{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.sw button{border:0;background:none;min-height:48px;padding:0 18px;font-weight:800;font-size:17px}
+.sw button small{display:block;font-weight:500;font-size:13px;line-height:1.1}
+.sw [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){main.twelveson{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}main.juniper{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+</style>
+<header class="band">
+  <h1>Taller JT-4000</h1>
+  <div class="sw" role="group" aria-label="Firmware">
+    <button id="to-twelveson" aria-pressed="true">TWELVESON<small>sampler 12 bits</small></button>
+    <button id="to-juniper" aria-pressed="false">JUNIPER-6<small>sinte de 6 voces</small></button>
+  </div>
+</header>
+
+<main class="band twelveson" id="main">
+<style>
+.rig{background:var(--case);color:var(--lab);border-radius:18px;padding:clamp(12px,2vw,24px);display:grid;gap:14px;align-content:start;align-self:start;box-shadow:0 10px 0 light-dark(#a88500,#000);user-select:none;-webkit-user-select:none}
+.oled{background:#05070b;border-radius:10px;padding:10px;border:1px solid #000;box-shadow:inset 0 0 0 1px #34322b}
+.oled canvas{display:block;width:100%;aspect-ratio:4;image-rendering:pixelated}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.hw{border:0;border-radius:8px;background:var(--case2);color:var(--lab);min-height:54px;font-weight:700;font-size:13px;padding:6px 2px;touch-action:none;box-shadow:inset 0 -3px 0 #0008;display:grid;place-items:center;align-content:center;gap:6px}
+.hw i{width:16px;height:5px;border-radius:3px;background:#4a4539}
+.hw.lit i{background:#ff4a2e;box-shadow:0 0 10px #ff4a2e}
+.hw.down{background:#48443a;box-shadow:none}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.pots{display:grid;gap:4px;font-size:13px;font-weight:600}
+.pots label{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:8px}
+.pots input{width:100%;accent-color:var(--sun);height:32px}
+.sel{display:grid;grid-template-columns:44px 84px 44px;gap:6px}
+.sel .hw{font-size:14px}.sel .hw:nth-child(2){background:var(--sun);color:#16130a}.sel .hw:nth-child(2).down{background:#c79e00}
+.sel .t{font-size:24px}
+.keys{position:relative;height:clamp(104px,16vw,150px);touch-action:none}
+.keys button{position:absolute;top:0;border:0;padding:0 0 8px;font-weight:700;font-size:13px;display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+.keys .w{width:calc(10% - 3px);height:100%;background:#f1ecdc;color:#16130a;border-radius:0 0 6px 6px}
+.keys .k{width:7%;height:60%;background:#0c0b09;color:#cfc9b8;border-radius:0 0 5px 5px;box-shadow:0 0 0 2px var(--case);z-index:1}
+.keys .down{background:var(--sun);color:#16130a}
+.how{font-size:14px;color:#a59f8d}
+.how summary{cursor:pointer;color:var(--lab);font-weight:700;min-height:32px}
+.how dl{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 14px;margin:8px 0 0}.how dt{color:var(--lab);font-weight:600}.how dd{margin:0}
+@media(min-width:1000px){.rig{position:sticky;top:20px}}
+@media(max-width:480px){.mid{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:1fr 1.6fr 1fr}.how dl{grid-template-columns:minmax(0,1fr)}.how dd{margin-bottom:6px}}
+</style>
+<section class="rig" aria-label="La máquina, corriendo el firmware real">
+  <div class="oled"><canvas id="oled" width="128" height="32" role="img" aria-label="Pantalla de la máquina"></canvas></div>
+  <div class="six" id="six"></div>
+  <div class="mid">
+    <div class="pots"><label>Cutoff<input type="range" id="cut" min="0" max="4095" value="4095"></label><label>Resonance<input type="range" id="res" min="0" max="4095" value="0"></label></div>
+    <div class="sel"><button class="hw t" id="less" aria-label="Girar SELECT a la izquierda">−</button><button class="hw" id="select">SELECT</button><button class="hw t" id="more" aria-label="Girar SELECT a la derecha">+</button></div>
+  </div>
+  <div class="keys" id="keys"></div>
+  <p class="how" id="hint">Tocá cualquier cosa para prender el sonido.</p>
+  <details class="how"><summary>Cómo se maneja</summary><dl id="moves"></dl></details>
+</section>
+
+<style>
+.kit{display:grid;gap:14px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad{position:relative;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:84px;padding:6px 8px;text-align:left;display:grid;align-content:space-between;overflow:hidden;font-weight:700;line-height:1.1}
+.pad b{font-size:14px;font-stretch:75%;white-space:nowrap;overflow:hidden}.pad small{font-size:13px;font-weight:500;color:var(--soft);white-space:nowrap}
+.pad canvas{position:absolute;left:0;top:27px;width:100%;height:30px;opacity:.55}
+.pad[aria-pressed=true]{background:var(--ink);color:var(--bg)}.pad[aria-pressed=true] small{color:inherit}
+.pad.over{outline:4px solid var(--hot)}.pad>*{position:relative}.pad>canvas{position:absolute}
+.ed{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:14px;display:grid;gap:12px}
+.ed .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.ed input[type=text]{min-height:44px;border:0;border-bottom:3px solid var(--line);background:none;font-weight:850;font-stretch:112%;font-size:22px;width:100%;text-transform:uppercase}
+.wavebox{background:var(--case);border-radius:8px;position:relative}
+.wavebox canvas{display:block;width:100%;height:132px;touch-action:none;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px 12px}
+.grid label{font-size:14px;font-weight:600;display:grid;gap:3px}
+.grid select,.grid input[type=number]{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;width:100%;font-size:16px}
+.grid input[type=range]{min-height:44px;width:100%;accent-color:var(--hot)}
+.chk{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}.chk label{display:flex;gap:8px;align-items:center;min-height:36px}.chk input{width:20px;height:20px;accent-color:var(--hot)}
+.lines{font-size:clamp(44px,6.4vw,78px);font-weight:900;font-stretch:125%;letter-spacing:.01em;line-height:1;color:transparent;background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 6px);-webkit-background-clip:text;background-clip:text}
+.patches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;max-height:560px;overflow-y:auto;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.patches button{border:0;background:none;text-align:left;min-height:36px;padding:0 6px;border-radius:6px;font-size:14px;white-space:nowrap}.patches [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mem{display:grid;gap:6px}
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.kitb{min-height:52px;border:2px solid var(--line);border-radius:8px;background:none;text-align:left;padding:5px 9px;line-height:1.2}.kitb b,.kitb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kitb small{font-size:13px}.kitb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shelf{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}#shelflist{display:grid;gap:14px;max-height:min(52vh,460px);overflow-y:auto}.srow{display:grid;gap:6px}.srow .row b{flex:1 1 auto;overflow-wrap:anywhere}.x{border:0;background:none;text-decoration:underline;min-height:40px;padding:0 6px;font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.chip{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;font-weight:700;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip[aria-pressed=true]{background:var(--hot);color:#fff}
+.bar i.far{opacity:.45}
+.bar{height:26px;border:2px solid var(--line);border-radius:7px;display:flex;overflow:hidden;background:var(--card)}
+.bar i{display:block;background:var(--ink);border-right:1px solid var(--card)}.bar i.on{background:var(--hot)}
+.bar.bad{border-color:var(--hot)}.warn{color:var(--hot);font-weight:700}
+</style>
+<section class="kit" id="kit" aria-label="Armar el kit">
+  <div class="row"><h2 style="flex:1 1 auto">Tus kits</h2><button class="b" id="shelfopen">Abrir kits para elegir</button><button class="b" id="many">Cargar varios</button><button class="b" id="undo" disabled>Deshacer</button></div>
+  <div class="kits" id="kits" role="group" aria-label="Los dos kits de la JT"></div>
+  <div class="pads" id="pads"></div>
+  <div class="shelf" id="shelf" hidden>
+    <div class="row"><h3 style="flex:1 1 auto">Sonidos para elegir</h3><button class="b" id="shelfmore">Abrir más</button><button class="b" id="shelfshut">Cerrar todo</button></div>
+    <div id="shelflist"></div>
+    <div class="row shelfbar"><button class="b big" id="put" disabled>Poner en el pad 1</button><span id="shelfsay" aria-live="polite"></span></div>
+  </div>
+  <div class="mem"><div class="bar" id="bar"></div><p id="memtext" aria-live="polite"></p><div class="row"><button class="b" id="fit">Comprimir todo</button><span style="font-size:14px">Achica todos los sonidos con la mejor calidad que entre</span></div></div>
+  <div class="ed" id="ed">
+    <div class="top"><input type="text" id="name" maxlength="8" aria-label="Nombre del pad" autocomplete="off" spellcheck="false"><div class="row"><button class="b" id="load">Cargar audio</button><button class="b" id="hear">Escuchar</button></div></div>
+    <div class="wavebox"><canvas id="wave" role="img" aria-label="Onda del sample con el corte"></canvas></div>
+    <div class="row"><button class="b" id="zin">Acercar</button><button class="b" id="zout">Alejar</button><button class="b" id="zcut">Ver el corte</button><span id="cutinfo" style="font-weight:600"></span></div>
+    <div class="grid">
+      <label>Inicio (s)<input type="number" id="a" step="0.001" min="0" inputmode="decimal"></label>
+      <label>Fin (s)<input type="number" id="z" step="0.001" min="0" inputmode="decimal"></label>
+      <label>Calidad<select id="fmt"><option value="1">12 bits</option><option value="2">8 bits</option><option value="3">4 bits</option><option value="40">Comprimido, alta</option><option value="41">Comprimido, media</option><option value="42">Comprimido, baja</option><option value="43">Comprimido, mínima</option></select></label>
+      <label>Truco de velocidad<select id="turbo"></select></label>
+      <label>Modo<select id="mode"><option value="0">One shot</option><option value="1">Gate</option><option value="2">Loop</option></select></label>
+      <label>Se corta con<select id="choke"><option value="0">Nada</option><option value="1">Grupo 1</option><option value="2">Grupo 2</option><option value="3">Grupo 3</option><option value="4">Grupo 4</option></select></label>
+      <label>Afinar (semitonos)<input type="number" id="semi" step="1" min="-24" max="24"></label>
+      <label>Nivel<input type="range" id="level" min="0" max="200"></label>
+      <label id="looplab">Inicio del loop<input type="range" id="loop" min="0" max="0.98" step="0.002"></label>
+    </div>
+    <div class="grid" role="group" aria-label="Ecualizador">
+      <label><span>Graves <b id="eqlv"></b></span><input type="range" id="eql" min="-12" max="12" step="1"></label>
+      <label><span>Medios <b id="eqmv"></b></span><input type="range" id="eqm" min="-12" max="12" step="1"></label>
+      <label><span>Agudos <b id="eqhv"></b></span><input type="range" id="eqh" min="-12" max="12" step="1"></label>
+      <button class="b" id="eq0" style="align-self:end">EQ en cero</button>
+    </div>
+    <div class="chk"><label><input type="checkbox" id="norm">Normalizar</label><label><input type="checkbox" id="rev">Al revés</label></div>
+    <div class="row"><label style="font-weight:600">Repartir el corte en <select id="slices" class="b" style="padding:0 8px"><option>2</option><option>4</option><option selected>8</option><option>16</option></select> pads</label><button class="b" id="chop">Cortar</button><button class="b" id="clear">Vaciar pad</button></div>
+  </div>
+</section>
+<section class="kit" id="juniperinfo" hidden aria-label="Qué trae JUNIPER-6"></section>
+</main>
+
+<style>
+.out{background:var(--ink);color:var(--bg)}
+.out .band{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.out .b{background:none;border-color:currentColor}.out .b.big{background:var(--sun);color:#16130a;border-color:var(--sun)}
+.out input{min-height:44px;background:none;border:0;border-bottom:3px solid currentColor;font-weight:800;font-size:18px;width:12ch;text-transform:uppercase}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:64ch}a{color:inherit;font-weight:700}
+</style>
+<section class="out"><div class="band">
+  <div style="display:grid;gap:14px;align-content:start"><h2 id="outtitle">Bajá tu TWELVESON</h2>
+    <div class="row" id="kitname"><label>Nombre del kit <input id="kname" maxlength="15" value="MI KIT" autocomplete="off"></label></div>
+    <div class="row"><button class="b big" id="save">Bajar el .bin</button><button class="b" id="savekit">Guardar todo</button></div>
+    <p id="savemsg" aria-live="polite"></p>
+    <div class="row" id="more-kit"><button class="b" id="open">Abrir un kit</button><button class="b" id="factory">Kit de fábrica</button><button class="b" id="empty">Vaciar este kit</button></div>
+  </div>
+  <div style="display:grid;gap:14px;align-content:start" id="usb"><h2>Kits por USB</h2>
+    <p>Enchufá la JT prendida, con TWELVESON v9 o más nuevo. Van los dos kits juntos. No hace falta flashear para cambiar de kit.</p>
+    <div class="row"><button class="b big" id="kitsend">Mandar a la JT</button><button class="b" id="kitget">Traer de la JT</button></div>
+    <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="withpat" style="width:22px;height:22px;min-height:0;flex:none;accent-color:var(--hot)"><span id="patsay"></span></label>
+    <progress id="usbbar" max="1" value="0" hidden style="width:100%;height:18px;accent-color:var(--sun)"></progress>
+    <p id="usbmsg" aria-live="polite"></p>
+  </div>
+  <div style="display:grid;gap:12px;align-content:start"><h2>Flashearlo</h2>
+    <ol><li>En una compu, con Chrome o Edge, abrí <a href="https://jt4000.vercel.app" target="_blank" rel="noopener">jt4000.vercel.app</a> y soltá ahí el .bin.</li>
+    <li>Conectá la JT-4000 Micro por USB y prendela. Si no la encuentra, prendela con <b>OSC + SETTINGS</b> apretados.</li>
+    <li>Para volver al firmware de Behringer, la misma página lo tiene. Tus presets quedan en otra memoria y no se tocan.</li></ol>
+    <p>Si se corta a la mitad no pasa nada: la máquina queda esperando y lo volvés a mandar.</p></div>
+</div></section>
+<input type="file" id="shelffiles" accept=".aif,.aiff,.json,.bin,.wav,.mp3,audio/*,application/json" multiple hidden><input type="file" id="file" accept="audio/*,.wav,.aif,.aiff,.mp3,.flac,.ogg,.m4a" hidden><input type="file" id="files" accept="audio/*,.wav,.aif,.aiff,.mp3,.flac,.ogg,.m4a" multiple hidden><input type="file" id="binfile" accept=".json,.bin,.zip,.aif,.aiff,application/json,audio/aiff,audio/x-aiff" hidden>
+<script type="module">
+/*APP*/
+</script>
+</body>
+</html>

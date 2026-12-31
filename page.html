@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWELVESON, guía de usuario</title>
+<meta name="claude:search" content="Manual completo en español del TWELVESON, un firmware sampler de 12 bits para la JT-4000 Micro. Explica pads, secuenciador, grabación, melodías, mixer, efectos punch-in, sampleo por USB, el Taller, guardado, borrado y MIDI. Fondo gris claro, recuadros con las combinaciones de botones dibujadas y pantallas del firmware, con índice numerado como las guías de máquinas de música.">
+<style>
+@font-face{font-family:Jura;font-weight:300 700;src:url(data:font/woff2;base64,FONT) format("woff2")}
+:root{--bg:#eff1f0;--panel:#d3d6d8;--ink:#0b0c0d;--mid:#565d62;--line:#8f979c;--hot:#ffcd0a;--rec:#d92f16}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Jura,"Eurostile","Bank Gothic",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3.5vw)}
+h1,h2,h3,h4,p,ol{margin:0}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.cover{padding-top:34px}
+.top{display:grid;grid-template-columns:1.6fr 1.4fr 1fr auto;gap:8px 28px;align-items:start;text-transform:uppercase;line-height:1.15}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:400;line-height:.95}
+.hero{max-width:760px;margin:44px auto 40px}
+svg{display:block;width:100%;height:auto;font-family:Jura,sans-serif}
+.case{fill:#d3d6d8;stroke:#0b0c0d;stroke-width:3}.plate{fill:#e9e7df;stroke:#0b0c0d;stroke-width:1.5}.name{font-size:38px;font-weight:400}.lab{font-size:15px;font-weight:600}
+.knob{fill:#0b0c0d}.mark{stroke:#fff;stroke-width:4;stroke-linecap:round}.glass{fill:#000}.sel{fill:#ffcd0a;stroke:#0b0c0d;stroke-width:2}.ring{fill:none;stroke:#0b0c0d;stroke-width:1.5}
+.led{fill:#8f979c}.led.on{fill:#d92f16}.b{fill:#0b0c0d}.bt{fill:#fff;font-size:15px;font-weight:600}.wk{fill:#f6f5f0;stroke:#0b0c0d;stroke-width:1.5}.bk{fill:#0b0c0d}.kt{font-size:16px;font-weight:600}.inv{fill:#fff}
+.num circle{fill:#d92f16}.num text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;font-size:18px;padding-bottom:52px}
+@media(max-width:640px){.top{grid-template-columns:1fr 1fr}.top h1{grid-column:1/-1}.hero{margin:26px auto}.lead{grid-template-columns:1fr;font-size:17px;padding-bottom:36px}}
+</style>
+<header class="cover w">
+  <div class="top"><h1>TWELVESON</h1><p>Sampler de 12 bits<br>con secuenciador</p><p>Guía de<br>usuario</p><p>Ver 10</p></div>
+  <div class="hero"><!--PANEL--></div>
+  <div class="lead"><p>Dos kits de dieciséis pads, ocho voces y la mugre de 26 kHz de los samplers del 87, adentro de una JT-4000 Micro. Le metés tus sonidos desde una página o los sampleás por USB.</p><p>Secuenciá paso a paso o en vivo, rompé el beat con dieciséis punch-in FX y mutealo por canales. Si tenés cinco minutos, empezá por <a href="#s6">hacer un beat</a>. Si buscás algo puntual, usá el índice.</p></div>
+</header>
+<style>
+.bar{background:var(--panel);border-block:1.5px solid var(--ink)}
+.bar h2{font-size:clamp(24px,3vw,32px);font-weight:400;text-transform:uppercase;padding-block:12px}
+.idx{display:block;columns:3;column-gap:0;padding-block:26px 40px}
+.idx a{display:grid;grid-template-columns:58px 1fr;min-height:40px;align-items:center;text-decoration:none;border-bottom:1px solid var(--line);break-inside:avoid;margin-right:22px;padding-block:6px}
+.idx a.main{font-weight:700;border-bottom:1.5px solid var(--ink)}.idx a:hover{background:var(--hot)}
+@media(max-width:900px){.idx{columns:2}}@media(max-width:560px){.idx{columns:1}.idx a{margin-right:0;min-height:44px}}
+</style>
+<nav id="indice" aria-label="Índice"><div class="bar"><h2 class="w">Índice</h2></div><div class="idx w"><!--INDEX--></div></nav>
+<style>
+main{padding-bottom:60px}
+section>h2{display:flex;gap:18px;align-items:baseline;background:var(--panel);border-block:1.5px solid var(--ink);font-size:clamp(24px,3vw,32px);font-weight:400;text-transform:uppercase;padding:12px max(16px,3.5vw,calc((100vw - 1240px)/2 + 3.5vw));margin-top:46px;line-height:1.1}
+section>h3{display:flex;gap:18px;align-items:baseline;font-size:clamp(20px,2.2vw,24px);font-weight:500;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding:26px 0 8px;margin-inline:max(16px,3.5vw,calc((100vw - 1240px)/2 + 3.5vw));line-height:1.1}
+h2>span,h3>span{flex:none}h2>a,h3>a{margin-left:auto;font-size:14px;font-weight:600;text-transform:none;white-space:nowrap}
+section>:not(h2,h3){margin-inline:max(16px,3.5vw,calc((100vw - 1240px)/2 + 3.5vw))}
+.intro{font-size:18px;max-width:62ch;padding-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 20px;padding-top:20px}
+.t{display:flex;flex-direction:column;gap:9px}
+.t h4{background:var(--ink);color:#fff;font-size:16px;font-weight:600;padding:7px 11px;text-transform:uppercase}
+.steps .t h4{background:var(--hot);color:var(--ink)}
+.pic{background:var(--panel);border:1.5px solid var(--ink);margin-top:-9px;min-height:186px;padding:16px 12px;display:grid;gap:14px;place-content:center;justify-items:center;grid-template-columns:minmax(0,1fr)}
+.t>p{max-width:58ch;padding-right:8px}.tip{color:var(--mid)}
+section>.tip{padding-top:12px;max-width:80ch}
+.oled{display:block;width:min(256px,100%);height:auto;background:#000;padding:7px 8px;border-radius:3px;image-rendering:pixelated}
+.combo{display:flex;flex-wrap:wrap;gap:8px 7px;justify-content:center;align-items:flex-start}
+.k{display:grid;justify-items:center;gap:5px;min-width:44px}.k b{display:grid;place-items:center;height:44px;min-width:58px;padding:0 9px;font-size:14px;font-weight:600;background:var(--ink);color:#fff;border-radius:3px}
+.k small{font-size:13px;line-height:1.15;max-width:86px;text-align:center}
+.k.dial b{background:var(--hot);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;width:58px;height:58px;min-width:0;padding:0;font-size:12.5px;margin-block:-7px 0}
+.k.knob b{border-radius:50%;width:52px;height:52px;min-width:0;padding:0;font-size:13px;margin-block:-4px 0}
+.k.pad b{background:#f6f5f0;color:var(--ink);border:1.5px solid var(--ink);min-width:44px}
+.k.held b{box-shadow:0 5px 0 -1px var(--panel),0 8px 0 -1px var(--rec)}.k.held small{padding-top:5px}
+.k.turn{margin-inline:9px}.k.turn b{position:relative}.k.turn b::before,.k.turn b::after{position:absolute;top:50%;translate:0 -50%;font-size:17px;color:var(--ink);content:"‹";left:-9px}.k.turn b::after{content:"›";left:auto;right:-9px}
+.op{font-style:normal;height:44px;display:grid;place-items:center;font-size:18px;font-weight:600}.then::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid var(--ink);margin-right:-5px}
+kbd{font:700 14px Jura,sans-serif;background:var(--ink);color:#fff;border-radius:2px;padding:1px 6px}
+.plan{max-width:820px;padding-top:24px}.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 26px;padding:20px 0 0 22px}.calls li::marker{font-weight:700;color:var(--rec)}
+table{border-collapse:collapse;width:100%;margin-top:18px}th{text-align:left;background:var(--ink);color:#fff;font-weight:600;padding:7px 11px}td{border-bottom:1px solid var(--line);padding:10px 11px;vertical-align:top}td:first-child{font-weight:700}.plain thead{display:none}.plain td:first-child{width:34%}
+.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:20px}.fx div{background:#f6f5f0;border:1.5px solid var(--ink);padding:10px;display:grid;gap:3px;align-content:start;min-height:112px}.fx .big{background:var(--hot)}.fx b{font-size:22px;font-weight:400;line-height:1}.fx span{font-weight:700}.fx small{font-size:14px;line-height:1.25}
+.bars{display:grid;gap:12px;padding-top:20px;max-width:900px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:3px 8px;align-items:center}.bars span{grid-column:1/-1;font-weight:700}.bars i{height:12px;background:var(--ink);display:block}.bars .br{background:var(--line)}.bars b{font-size:14px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px;padding-top:20px}
+@media(max-width:600px){h2>a,h3>a{font-size:13px;white-space:normal;text-align:right;max-width:64px}.fx{grid-template-columns:repeat(2,minmax(0,1fr))}.pic{min-height:0;padding-block:18px}section>h2,section>h3{gap:10px}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mid);font-size:13px}.stack td:first-child::before{display:none}}
+@media print{@page{margin:12mm}body{font-size:10.5pt}h2>a,h3>a{display:none}.t,.fx div,tr,.plan{break-inside:avoid}section>h2,section>h3{break-after:avoid}.tiles{grid-template-columns:1fr 1fr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<main><!--BODY--></main>
+<script>{for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}</script>
+</body>
+</html>
