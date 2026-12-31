@@ -8,8 +8,10 @@ Firmware para la Behringer JT-4000 Micro: un sampler lo-fi de 12 bits tipo SP-12
 
 ## Empezar
 
-1. Abrí `dist/taller.html` en el navegador. Cargá tus audios en los pads, recortalos y probalos ahí mismo: la máquina de la página corre este firmware.
-2. Bajá el .bin. Para probar ya, `dist/TWELVESON.bin` viene con un kit de fábrica.
+Para usarlo no hace falta compilar nada: bajá `TWELVESON.bin`, `taller.html` y `manual.html` de la [última versión](https://github.com/Greyhound-electronics/Twelveson-sampler-jt4000/releases/latest).
+
+1. Abrí `taller.html` en el navegador. Cargá tus audios en los pads, recortalos y probalos ahí mismo: la máquina de la página corre este firmware.
+2. Bajá el .bin. Para probar ya, `TWELVESON.bin` viene con un kit de fábrica.
 3. Abrí <https://jt4000.vercel.app> en una compu, con Chrome o Edge, y soltá el .bin. Conectá la JT por USB y prendela. Si no la encuentra, prendela con **OSC + SETTINGS** apretados.
 
 Para volver al firmware de Behringer, la misma página lo tiene. El bootloader de fábrica no se toca nunca, así que un flasheo cortado se arregla mandándolo de nuevo.
@@ -131,6 +133,17 @@ Lo que se graba por USB en la JT va en 12, 8 o 4 bits: comprimir lleva mucho má
 
 El formato está explicado en `sdk/examples/twelveson/squeeze.h` y el codificador en `sdk/host/squeeze.c`. La predicción es la de [QOA](https://qoaformat.org), de Dominic Szablewski; los bloques, las cantidades de bits y la búsqueda son propios.
 
+## Qué hay en cada carpeta
+
+| Carpeta | Contenido |
+|---|---|
+| `dist/` | Lo que se usa: el firmware con el kit de fábrica y el Taller |
+| `docs/` | El manual y las notas sobre la JT |
+| `sdk/examples/twelveson/` | El código del TWELVESON |
+| `sdk/` | El SDK de la JT-4000 que usa |
+| `web/taller/`, `web/manual/` | De dónde salen el Taller y el manual |
+| `tools/` | Pruebas, simulador y flasheo |
+
 ## Compilar y probar
 
 Hace falta `arm-none-eabi-gcc`, `make`, [`uv`](https://docs.astral.sh/uv/), Node, Python con numpy, scipy, unicorn y ziglang.
@@ -164,7 +177,7 @@ uv run tools/flash.py flash dist/TWELVESON.bin
 
 El `.bin` sale con el kit entero adentro del checksum, porque los flashers rechazan lo que quede afuera. Antes de la primera grabación por USB, TWELVESON acorta ese checksum a los primeros 64 KB, y desde ahí puede escribir entre `0x10800` y `0x17800` sin que la JT deje de arrancar (`jt_flash_open`, en `sdk/src/flash.c`). Eso reescribe una sola página, una vez por flasheo, y tarda unos 50 ms. Si se corta la luz justo ahí, la JT prende en modo update y hay que flashear de nuevo. Al bootloader no se llega por ningún camino.
 
-El guardado de patterns usa 14 KB de la zona libre de la EEPROM, separados de los que usa [JUNIPER-6](https://github.com/Greyhound-electronics/jt4000-juniper-6).
+El guardado de patterns usa 14 KB de la zona libre de la EEPROM, separados de los que usa JUNIPER-6.
 
 ## Créditos
 

@@ -135,14 +135,14 @@ async def main():
         await click("empty"); await pg.set_input_files("#binfile", f"{tmp}/sq.json"); await pg.wait_for_timeout(900); check("y de un archivo tambien", sound(kit(await saved("savekit", "sq3.json"))) == sound(big))
         check("la pila nunca llego a las variables", s[0].stack_left() > 500, f"{s[0].stack_left()} bytes sin tocar")
         if os.path.exists("/tmp/v7/twelveson/twelveson.img"):
-            new = s[0]; s[0] = Synth(open("/tmp/v7/twelveson/twelveson.img", "rb").read()).plug(); await click("kitsend"); m = await until(); check("una JT con v7 no recibe lo que no entiende", "v9" in m and not s[0].erased, m)
+            new = s[0]; s[0] = Synth(open("/tmp/v7/twelveson/twelveson.img", "rb").read()).plug(); await click("kitsend"); m = await until(); check("una JT con v7 no recibe lo que no entiende", "1.0" in m and not s[0].erased, m)
             await click("factory"); await click("kitsend"); m = await until(); check("pero los kits de siempre si", m.startswith("Listo") and s[0].boots(), m); s[0] = new; await pg.set_input_files("#binfile", f"{tmp}/mio.json"); await pg.wait_for_timeout(900)
         # two kits
         img4 = open("/tmp/two.img", "rb").read(); s4 = Synth(img4).plug(); was = s[0]; s[0] = s4; await click("kitget"); m = await until(); four = kit(await saved("savekit", "k4.json")); every = lambda k: [(b["name"], sound(b)) for b in [k, *k["more"]]]
         check("traer dos kits", m.startswith("Traje 2 kits") and [b["name"] for b in [four, *four["more"]]] == ["UNO", "DOS"] and sum(bool(q) for b in [four, *four["more"]] for q in b["pads"]) == 32, m)
         s[0] = was; await click("kitsend"); m = await until(); check("mandarlos a otra", "2 kits" in m and s[0].boots() and not s[0].errors, m); await click("kitget"); m = await until(); check("y vuelven identicos", every(kit(await saved("savekit", "k5.json"))) == every(four), m)
         if os.path.exists("/tmp/v8/twelveson/twelveson.img"):
-            new = s[0]; s[0] = Synth(open("/tmp/v8/twelveson/twelveson.img", "rb").read()).plug(); await click("kitsend"); m = await until(); check("una JT con v8 no recibe dos", "v9" in m and not s[0].erased, m); s[0] = new
+            new = s[0]; s[0] = Synth(open("/tmp/v8/twelveson/twelveson.img", "rb").read()).plug(); await click("kitsend"); m = await until(); check("una JT con v8 no recibe dos", "1.0" in m and not s[0].erased, m); s[0] = new
         await pg.evaluate("document.querySelectorAll('.kitb')[1].click()"); await click("empty"); await pg.evaluate("document.querySelectorAll('.kitb')[0].click()")
         await pg.set_input_files("#binfile", f"{tmp}/mio.json"); await pg.wait_for_timeout(900); await pg.evaluate("scrollTo(0, document.getElementById('kit').offsetTop)"); await pg.wait_for_timeout(300); await pg.screenshot(path=f"{tmp}/kit.png")
 

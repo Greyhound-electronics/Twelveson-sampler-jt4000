@@ -166,7 +166,7 @@ ol{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:64ch}a{color:inher
     <div class="row" id="more-kit"><button class="b" id="open">Abrir un kit</button><button class="b" id="factory">Kit de fábrica</button><button class="b" id="empty">Vaciar este kit</button></div>
   </div>
   <div style="display:grid;gap:14px;align-content:start" id="usb"><h2>Kits por USB</h2>
-    <p>Enchufá la JT prendida, con TWELVESON v9 o más nuevo. Van los dos kits juntos. No hace falta flashear para cambiar de kit.</p>
+    <p>Enchufá la JT prendida, con TWELVESON 1.0 o más nuevo. Van los dos kits juntos. No hace falta flashear para cambiar de kit.</p>
     <div class="row"><button class="b big" id="kitsend">Mandar a la JT</button><button class="b" id="kitget">Traer de la JT</button></div>
     <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="withpat" style="width:22px;height:22px;min-height:0;flex:none;accent-color:var(--hot)"><span id="patsay"></span></label>
     <progress id="usbbar" max="1" value="0" hidden style="width:100%;height:18px;accent-color:var(--sun)"></progress>
@@ -1021,7 +1021,7 @@ $("savekit").onclick = () => { const name = `TWELVESON-${slugOf()}.json`; return
 let link = null, busy = false;
 const usbSay = t => $("usbmsg").textContent = t, usbBar = x => { $("usbbar").hidden = x < 0; $("usbbar").value = Math.max(0, x); };
 function drawUsb() { $("kitsend").disabled = $("kitget").disabled = busy; $("withpat").disabled = busy || !extra; if (!extra) $("withpat").checked = false; $("patsay").textContent = extra ? "Mandar también sus patterns, mixer y ajustes. Reemplaza los de la JT" : "Este kit no trae patterns: en la JT quedan los que tenga"; }
-const WHY = { none: "No encuentro la JT. Fijate que esté prendida, con TWELVESON, y con un cable USB que lleve datos.", old: "La JT no contesta. Tiene que tener el TWELVESON v9 o más nuevo para los sonidos comprimidos y los dos kits: flasheá el .bin de esta página una vez, y de ahí en más los kits van por USB. Si ya lo tiene, cerrá los otros programas que la estén usando.", nokit: "La JT no tiene ningún kit adentro.", noaccess: "El navegador no dio permiso para usar MIDI. Tocá el candado de la barra de direcciones y permitilo." };
+const WHY = { none: "No encuentro la JT. Fijate que esté prendida, con TWELVESON, y con un cable USB que lleve datos.", old: "La JT no contesta. Tiene que tener el TWELVESON 1.0 o más nuevo para los sonidos comprimidos y los dos kits: flasheá el .bin de esta página una vez, y de ahí en más los kits van por USB. Si ya lo tiene, cerrá los otros programas que la estén usando.", nokit: "La JT no tiene ningún kit adentro.", noaccess: "El navegador no dio permiso para usar MIDI. Tocá el candado de la barra de direcciones y permitilo." };
 async function usb(job) {
   if (busy) return;
   if (!navigator.requestMIDIAccess) { usbSay(isSecureContext ? "Este navegador no puede hablar con la JT. En la compu o en Android usá Chrome o Edge; en iPhone y iPad no se puede." : "Así abierto, el navegador no deja usar el USB. En la compu abrí el taller.html con Chrome; en el teléfono la página tiene que estar en una dirección https."); return; }
